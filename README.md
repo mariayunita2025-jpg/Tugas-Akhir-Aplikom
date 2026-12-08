@@ -1,25 +1,53 @@
-# Tugas-Akhir-Aplikom
-# Laporan Praktikum Euler Math Toolbox (EMT)
+# TUGAS AKHIR APLIKASI KOMPUTER
+## Euler Math Toolbox (EMT)
 
-**Nama:** Maria Yunita Risanti Lake
+**Nama:** Maria Yunita Risanti Lake  
+**NIM:** 25030630018  
+**Program Studi:** Pendidikan Matematika  
+**Universitas Negeri Yogyakarta**
 
-**Kelas:** Matematika E 2025
-
-**NIM:** 25030630018 
-
-Repositori ini berisi kumpulan file notebook Euler Math Toolbox (`.en`), kode sumber LaTeX (`.tex`), serta dokumen laporan akhir dalam format PDF (`.pdf`).
+---
 
 ## Daftar File Laporan (PDF)
-- [2. Pendahuluan dan Pengenalan Cara Kerja EMT (PDF) (docs/TugasAplikom2Maria25030630018.pdf) — Pengenalan antarmuka, sintaks dasar, konversi satuan, matriks, bilangan kompleks, dan komputasi simbolik Maxima di EMT.
-- [3. Aljabar Menggunakan EMT (PDF)](./TUGAS%203%20ALJABAR.pdf) — Operasi aljabar numerik dan simbolik, penyelesaian persamaan/pertidaksamaan, bahasa matriks, serta aljabar linear.
-- [4. Menggambar Grafik 2D Menggunakan EMT (PDF)](./TUGAS%204%20PLOT%202D.pdf) — Visualisasi kurva eksplisit, parametrik, bidang kompleks, plot statistik, fungsi implisit/kontur, dan skala logaritmik.
-- [5. Menggambar Grafik 3D Menggunakan EMT (PDF)](./TUGAS%205%20PLOT%203D.pdf) — Pemetaan permukaan dua peubah, sudut pandang kamera, benda putar, plot kontur, kurva ruang, dan *rendering* POV-Ray.
-- [6. Kalkulus Menggunakan EMT (PDF)](./TUGAS%206%20KALKULUS.pdf) — Pendefinisian fungsi, perhitungan limit, turunan, integral tentu/tak tentu, aplikasi integral (luas, panjang busur, kurvatur), serta barisan dan deret.
-- [7. Visualisasi dan Perhitungan Geometri Menggunakan EMT (PDF)](./TUGAS%207%20GEOMETRI.pdf) — Konstruksi geometri bidang dan ruang dengan `geometry.e`, irisan kerucut, trigonometri rasional, titik Fermat, serta geometri bola.
-- [8. Statistika Menggunakan EMT (PDF)](./TUGAS%208%20STATISTIKA.pdf) — Statistika deskriptif, pengelolaan tabel data, distribusi peluang, regresi dan korelasi, simulasi Monte Carlo, serta uji hipotesis.
 
-## Isi Repositori
-- File Notebook EMT (`.en`)
-- Kode Sumber LaTeX (`.tex`)
-- Dokumen Laporan Akhir (`.pdf`)
-- Folder `Images/` (gambar pendukung)
+### 1. Pendahuluan dan Pengenalan Cara Kerja EMT
+[📄 2. Pendahuluan dan Pengenalan Cara Kerja EMT (PDF)](./TugasAplikom2Maria25030630018.pdf)
+
+Pengenalan Euler Math Toolbox (EMT), antarmuka, sintaks dasar, penggunaan variabel, operasi matematika, dan komputasi numerik.
+
+### 2. Aljabar Menggunakan EMT
+[📄 3. Aljabar Menggunakan EMT (PDF)](./TugasAplikom3Maria25030630018.pdf)
+
+Pembahasan operasi bentuk aljabar, fungsi matematika, bilangan kompleks, serta perhitungan aljabar menggunakan EMT dan Maxima.
+
+### 3. Menggambar Grafik 2D Menggunakan EMT
+[📄 4. Menggambar Grafik 2D Menggunakan EMT (PDF)](./TugasAplikom4Maria25030630018.pdf)
+
+Visualisasi kurva fungsi satu variabel, grafik parametrik, fungsi implisit, kontur, plot statistik, dan skala logaritmik.
+
+### 4. Menggambar Grafik 3D Menggunakan EMT
+[📄 5. Menggambar Grafik 3D Menggunakan EMT (PDF)](./TugasAplikom5Maria25030630018.pdf)
+
+Pembahasan fungsi dua variabel, visualisasi permukaan tiga dimensi, data ruang, serta berbagai bentuk grafik dan transformasi visualisasi 3D.
+
+### 5. Kalkulus Menggunakan EMT
+[📄 6. Kalkulus Menggunakan EMT (PDF)](./TugasAplikom6Maria25030630018.pdf)
+
+Pembahasan fungsi, limit, turunan, integral tak tentu dan tentu, barisan dan deret, fungsi multivariabel, serta penerapan persamaan diferensial.
+
+### 6. Visualisasi dan Perhitungan Geometri Menggunakan EMT
+[📄 7. Visualisasi dan Perhitungan Geometri Menggunakan EMT (PDF)](./TugasAplikom7Maria25030630018.pdf)
+
+Konstruksi dan visualisasi geometri bidang maupun ruang, perhitungan jarak, sudut, luas, lingkaran, garis, serta berbagai konsep geometri analitik.
+
+### 7. Statistika Menggunakan EMT
+[📄 8. Statistika Menggunakan EMT (PDF)](./TugasAplikom8Maria25030630018.pdf)
+
+Pembahasan statistika deskriptif, distribusi peluang, pengolahan data, tabel frekuensi, visualisasi statistik, dan berbagai perhitungan statistika menggunakan EMT.
+
+---
+
+## Catatan
+
+Seluruh dokumen PDF merupakan hasil pengerjaan tugas mata kuliah Aplikasi Komputer dengan menggunakan Euler Math Toolbox (EMT).
+
