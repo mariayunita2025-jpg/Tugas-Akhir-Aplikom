@@ -3,7 +3,8 @@
 
 **Nama:** Maria Yunita Risanti Lake  
 **NIM:** 25030630018  
-**Program Studi:** Pendidikan Matematika  
+**Program Studi:** Matematika  
+**Fakultas Matematika dan Ilmu Pengetahuan Alam**
 **Universitas Negeri Yogyakarta**
 
 ---
