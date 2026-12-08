@@ -10,7 +10,7 @@
 Repositori ini berisi kumpulan file notebook Euler Math Toolbox (`.en`), kode sumber LaTeX (`.tex`), serta dokumen laporan akhir dalam format PDF (`.pdf`).
 
 ## Daftar File Laporan (PDF)
-- [2. Pendahuluan dan Pengenalan Cara Kerja EMT (PDF)](.TugasAplikom2Maria25030630018.pdf) — Pengenalan antarmuka, sintaks dasar, konversi satuan, matriks, bilangan kompleks, dan komputasi simbolik Maxima di EMT.
+- [2. Pendahuluan dan Pengenalan Cara Kerja EMT (PDF) (docs/TugasAplikom2Maria25030630018.pdf) — Pengenalan antarmuka, sintaks dasar, konversi satuan, matriks, bilangan kompleks, dan komputasi simbolik Maxima di EMT.
 - [3. Aljabar Menggunakan EMT (PDF)](./TUGAS%203%20ALJABAR.pdf) — Operasi aljabar numerik dan simbolik, penyelesaian persamaan/pertidaksamaan, bahasa matriks, serta aljabar linear.
 - [4. Menggambar Grafik 2D Menggunakan EMT (PDF)](./TUGAS%204%20PLOT%202D.pdf) — Visualisasi kurva eksplisit, parametrik, bidang kompleks, plot statistik, fungsi implisit/kontur, dan skala logaritmik.
 - [5. Menggambar Grafik 3D Menggunakan EMT (PDF)](./TUGAS%205%20PLOT%203D.pdf) — Pemetaan permukaan dua peubah, sudut pandang kamera, benda putar, plot kontur, kurva ruang, dan *rendering* POV-Ray.
