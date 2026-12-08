@@ -1,0 +1,818 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\begin{eulercomment}
+Euler Math Toolbox Notebook \\
+\begin{eulercomment}
+\eulerheading{CATATAN ALJABAR DENGAN EULER MATH TOOLBOX (EMT)}
+\begin{eulercomment}
+Nama : Maria Yunita Risanti Lake\\
+NIM  : 25030630018
+
+Catatan format: baris diawali "\%" = komentar, "\textgreater{}" = perintah EMT, "\textdollar{}"
+= lanjutan perintah multi-baris. Jalankan tiap perintah dengan Enter.
+Tutup dengan Extras -\textgreater{} Generate PDF with Latex untuk membuat PDF.
+
+\end{eulercomment}
+\eulersubheading{1. OPERASI BENTUK-BENTUK ALJABAR}
+\begin{eulercomment}
+Teori: Bentuk aljabar adalah ekspresi yang memuat variabel, konstanta,
+dan operasi. Operasi utamanya: menjabarkan (expand),
+memfaktorkan(factor), menyederhanakan (ratsimp), dan dekomposisi
+pecahan parsial (partfrac). Di EMT, perhitungan simbolik dilakukan
+oleh Maxima dengan awalan "\&".
+
+Soal 1.1: Jabarkan \textdollar{}(x+2)\textasciicircum{}3\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&expand((x+2)^3)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            3      2
+                           x  + 6 x  + 12 x + 8
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}x\textasciicircum{}3+6x\textasciicircum{}2+12x+8\textdollar{}.
+
+Soal 1.2: Faktorkan \textdollar{}x\textasciicircum{}3-8\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&factor(x^3-8)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    2
+                          (x - 2) (x  + 2 x + 4)
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}(x-2)(x\textasciicircum{}2+2x+4)\textdollar{}, selisih pangkat tiga.
+
+Soal 1.3: Sederhanakan \textdollar{}\textbackslash{}frac\{x\textasciicircum{}2-1\}\{x-1\}\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&ratsimp((x^2-1)/(x-1))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x + 1
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}x+1\textdollar{} (untuk \textdollar{}x \textbackslash{}ne 1\textdollar{}).
+
+Soal 1.4: Faktorkan \textdollar{}x\textasciicircum{}4-16\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&factor(x^4-16)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                           2
+                         (x - 2) (x + 2) (x  + 4)
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}(x-2)(x+2)(x\textasciicircum{}2+4)\textdollar{}. Faktor \textdollar{}x\textasciicircum{}2+4\textdollar{} tidak dapat difaktorkan lagi di bilangan real.
+
+Soal 1.5: Jabarkan \textdollar{}(a+b)\textasciicircum{}2(a-b)\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&expand((a+b)^2*(a-b))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            3      2    2      3
+                         - b  - a b  + a  b + a
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}a\textasciicircum{}3+a\textasciicircum{}2b-ab\textasciicircum{}2-b\textasciicircum{}3\textdollar{}.
+
+Soal 1.6: Pecahan parsial \textdollar{}\textbackslash{}frac\{1\}\{x\textasciicircum{}2-1\}\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&partfrac(1/(x^2-1),x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              1           1
+                          --------- - ---------
+                          2 (x - 1)   2 (x + 1)
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}\textbackslash{}frac\{1\}\{2(x-1)\}-\textbackslash{}frac\{1\}\{2(x+1)\}\textdollar{}.
+
+Grafik: kurva \textdollar{}y=x\textasciicircum{}3-2x\textdollar{} dan akar-akarnya (titik potong sumbu x).
+\end{eulercomment}
+\begin{eulerprompt}
+>&factor(x^3-2*x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    2
+                                x (x  - 2)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("x^3-2*x",-2,2); plot2d("0",-2,2,>add):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom3Maria25030630018-001.png}
+\begin{eulercomment}
+Penjelasan: kurva memotong sumbu x di \textdollar{}x=-\textbackslash{}sqrt2\textdollar{}, \textdollar{}x=0\textdollar{}, dan
+\textdollar{}x=\textbackslash{}sqrt2\textdollar{}, sesuai faktorisasi \textdollar{}x(x\textasciicircum{}2-2)\textdollar{}.
+
+
+\end{eulercomment}
+\eulersubheading{2. PERHITUNGAN DENGAN OPERASI DAN FUNGSI MATEMATIKA }
+\begin{eulercomment}
+Teori: EMT mendukung operasi aritmetika, pangkat, akar, logaritma,
+fungsi trigonometri, faktorial, kombinasi, dan sisa pembagian.
+
+Soal 2.1: Hitung \textdollar{}\textbackslash{}sqrt\{2\}+e\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>sqrt(2)+exp(1)
+\end{eulerprompt}
+\begin{euleroutput}
+  4.13249539083
+\end{euleroutput}
+\begin{eulercomment}
+Soal 2.2: Hitung \textdollar{}\textbackslash{}sin(\textbackslash{}pi/6)\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>sin(pi/6)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.5
+\end{euleroutput}
+\begin{eulercomment}
+Hasil mendekati 0.5.
+Soal 2.3: Bentuk eksak \textdollar{}\textbackslash{}sqrt\{8\}\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&sqrt(8)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    3/2
+                                   2
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}2\textbackslash{}sqrt2\textdollar{}.
+Soal 2.4: Hitung \textdollar{}10!\textdollar{} dan \textdollar{}\textbackslash{}binom\{10\}\{3\}\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&10!
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 3628800
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&binomial(10,3)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   120
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: 3628800 dan 120.
+Soal 2.5: Sisa pembagian 17 oleh 5 dan FPB(12,18).
+\end{eulercomment}
+\begin{eulerprompt}
+>mod(17,5)
+\end{eulerprompt}
+\begin{euleroutput}
+  2
+\end{euleroutput}
+\begin{eulerprompt}
+>&gcd(12,18)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    6
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: 2 dan 6.
+Soal 2.6: Hitung \textdollar{}\textbackslash{}log\_\{10\}(1000)\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>log(1000)/log(10)
+\end{eulerprompt}
+\begin{euleroutput}
+  3
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: 3.
+
+
+\end{eulercomment}
+\eulersubheading{3. BILANGAN KOMPLEKS }
+\begin{eulercomment}
+Teori: Bilangan kompleks \textdollar{}z=a+bi\textdollar{} dengan \textdollar{}i\textasciicircum{}2=-1\textdollar{}. Modulus
+\textdollar{}\textbar{}z\textbar{}=\textbackslash{}sqrt\{a\textasciicircum{}2+b\textasciicircum{}2\}\textdollar{}, argumen \textdollar{}\textbackslash{}theta=\textbackslash{}arg z\textdollar{}, sekawan \textdollar{}\textbackslash{}bar z=a-bi\textdollar{}.
+Di EMT, satuan imajiner ditulis "i" (numerik) atau "\%i" (simbolik).
+
+Soal 3.1: Untuk \textdollar{}z=3+4i\textdollar{} hitung modulus, argumen, dan sekawan.
+\end{eulercomment}
+\begin{eulerprompt}
+>z=3+4i
+\end{eulerprompt}
+\begin{euleroutput}
+  3+4i
+\end{euleroutput}
+\begin{eulerprompt}
+>abs(z), arg(z), conj(z)
+\end{eulerprompt}
+\begin{euleroutput}
+  5
+  0.927295218002
+  3-4i
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: modulus 5, argumen 0.927 rad, sekawan 3-4i.
+Soal 3.2: Hitung \textdollar{}z\textasciicircum{}2\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>z^2
+\end{eulerprompt}
+\begin{euleroutput}
+  -7+24i
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}-7+24i\textdollar{}.
+Soal 3.3: Hitung \textdollar{}(3+4i)(1-2i)\textdollar{} secara simbolik.
+\end{eulercomment}
+\begin{eulerprompt}
+>&rectform((3+4*%i)*(1-2*%i))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 11 - 2 I
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}11-2i\textdollar{}.
+Soal 3.4: Hitung \textdollar{}(1+i)\textasciicircum{}8\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&rectform((1+%i)^8)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    16
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: 16.
+Soal 3.5: Bentuk polar \textdollar{}1+i\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&polarform(1+%i)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   I         1
+                       sqrt(2) (------- + -------)
+                                sqrt(2)   sqrt(2)
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}\textbackslash{}sqrt2\textbackslash{},e\textasciicircum{}\{i\textbackslash{}pi/4\}\textdollar{}.
+Soal 3.6: Akar kuadrat \textdollar{}-4\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>sqrt(-4+0i)
+\end{eulerprompt}
+\begin{euleroutput}
+  0+2i
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}2i\textdollar{}.
+
+Grafik: bilangan kompleks pada lingkaran satuan \textdollar{}e\textasciicircum{}\{it\}\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>t=linspace(0,2pi,200); plot2d(cos(t),sin(t),r=1.5,>points):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom3Maria25030630018-002.png}
+\begin{eulercomment}
+Penjelasan: titik \textdollar{}e\textasciicircum{}\{it\}\textdollar{} membentuk lingkaran berjari-jari 1 pada
+bidang kompleks.
+
+\end{eulercomment}
+\eulersubheading{4. FUNGSI BUATAN SENDIRI Teori: Fungsi numerik didefinisikan dengan}
+\begin{eulercomment}
+"function nama(x) := ekspresi"; fungsi simbolik dengan "\&nama(x) :=
+ekspresi".
+
+Soal 4.1: Definisikan \textdollar{}f(x)=x\textasciicircum{}2-3x+2\textdollar{} dan hitung \textdollar{}f(5)\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) := x^2-3*x+2
+>f(5)
+\end{eulerprompt}
+\begin{euleroutput}
+  12
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: 12.
+Soal 4.2: Evaluasi \textdollar{}f\textdollar{} pada vektor 0 sampai 5.
+\end{eulercomment}
+\begin{eulerprompt}
+>f(0:5)
+\end{eulerprompt}
+\begin{euleroutput}
+  [2,  0,  0,  2,  6,  12]
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: 2 0 0 2 6 12.
+Soal 4.3: Fungsi dua variabel \textdollar{}g(x,a)=ax\textasciicircum{}2\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>function g(x,a) := a*x^2
+>g(3,2)
+\end{eulerprompt}
+\begin{euleroutput}
+  18
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: 18.
+Soal 4.4: Fungsi simbolik \textdollar{}h(x)=x\textasciicircum{}2+1\textdollar{} dan turunannya.
+\end{eulercomment}
+\begin{eulerprompt}
+>&h(x) := x^2+1
+\end{eulerprompt}
+\begin{euleroutput}
+  Maxima said:
+  assignment: cannot assign to h(x)
+   -- an error. To debug this try: debugmode(true);
+  
+  Error in:
+  &h(x) := x^2+1 ...
+                ^
+\end{euleroutput}
+\begin{eulerprompt}
+>&h(3)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   h(3)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&diff(h(x),x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                d
+                                -- (h(x))
+                                dx
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: 10 dan \textdollar{}2x\textdollar{}.
+Soal 4.5: Fungsi dengan pemrograman: jumlah \textdollar{}1+2+\textbackslash{}dots+n\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>function jumlah(n)
+\end{eulerprompt}
+\begin{eulerudf}
+    s=0;
+    loop 1 to n; s=s+index(); end;
+    return s;
+  endfunction
+\end{eulerudf}
+\begin{eulerprompt}
+>jumlah(100)
+\end{eulerprompt}
+\begin{euleroutput}
+  5050
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: 5050.
+Soal 4.6: Komposisi fungsi \textdollar{}f(h(x))\textdollar{} numerik.
+\end{eulercomment}
+\begin{eulerprompt}
+>function hh(x) := x^2+1
+>f(hh(2))
+\end{eulerprompt}
+\begin{euleroutput}
+  12
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}f(5)=12\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("f(x)",-1,4):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom3Maria25030630018-003.png}
+\begin{eulercomment}
+Penjelasan: parabola terbuka ke atas dengan akar \textdollar{}x=1\textdollar{} dan \textdollar{}x=2\textdollar{}.
+
+\end{eulercomment}
+\eulersubheading{5. PERSAMAAN DAN SISTEM PERSAMAAN }
+\begin{eulercomment}
+Teori: Akar persamaan dicari dengan solve (simbolik) atau
+solve("f",tebakan) (numerik). Sistem persamaan linear dapat
+diselesaikan dengan solve atau A\textbackslash{}b.
+
+Soal 5.1: \textdollar{}x\textasciicircum{}2-5x+6=0\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve(x^2-5*x+6=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 3, x = 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}x=2\textdollar{} atau \textdollar{}x=3\textdollar{}.
+Soal 5.2: \textdollar{}x\textasciicircum{}2+x+1=0\textdollar{} (akar kompleks).
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve(x^2+x+1=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                      - sqrt(3) I - 1      sqrt(3) I - 1
+                 [x = ---------------, x = -------------]
+                             2                   2
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}x=\textbackslash{}frac\{-1\textbackslash{}pm i\textbackslash{}sqrt3\}\{2\}\textdollar{}.
+Soal 5.3: \textdollar{}x\textasciicircum{}3-6x\textasciicircum{}2+11x-6=0\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve(x^3-6*x^2+11*x-6=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                          [x = 1, x = 2, x = 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: 1, 2, 3.
+Soal 5.4: Sistem \textdollar{}x+y=5\textdollar{}, \textdollar{}x-y=1\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve([x+y=5,x-y=1],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [[x = 3, y = 2]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}x=3\textdollar{}, \textdollar{}y=2\textdollar{}.
+Soal 5.5: Sistem 3 variabel \textdollar{}x+y+z=6\textdollar{}, \textdollar{}2x-y+z=3\textdollar{}, \textdollar{}x+2y-z=2\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve([x+y+z=6,2*x-y+z=3,x+2*y-z=2],[x,y,z])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         [[x = 1, y = 2, z = 3]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}x=1\textdollar{}, \textdollar{}y=2\textdollar{}, \textdollar{}z=3\textdollar{}.
+Soal 5.6: Persamaan transendental \textdollar{}\textbackslash{}cos x = x\textdollar{} (numerik).
+\end{eulercomment}
+\begin{eulerprompt}
+>solve("cos(x)-x",1)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.739085133215
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}x\textbackslash{}approx0.739085\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("cos(x)",0,1.5); plot2d("x",0,1.5,>add):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom3Maria25030630018-004.png}
+\begin{eulercomment}
+Penjelasan: titik potong kurva \textdollar{}\textbackslash{}cos x\textdollar{} dan garis \textdollar{}y=x\textdollar{} adalah
+solusinya.
+
+\end{eulercomment}
+\eulersubheading{6. PERTIDAKSAMAAN DAN SISTEM PERTIDAKSAMAAN }
+\begin{eulercomment}
+Teori: Himpunan penyelesaian pertidaksamaan dicari dengan menentukan
+pembuat nol dan menguji tanda tiap interval. Di Maxima gunakan paket
+fourier\_elim.
+\end{eulercomment}
+\begin{eulerprompt}
+>&load(fourier_elim)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+          C:/Program Files/Euler x64/maxima/share/maxima/5.35.1/share/f\(\backslash\)
+  ourier_elim/fourier_elim.lisp
+  
+\end{euleroutput}
+\begin{eulercomment}
+Soal 6.1: \textdollar{}x\textasciicircum{}2-5x+6\textless{}0\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&fourier_elim([x^2-5*x+6<0],[x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [2 < x, x < 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}2\textless{}x\textless{}3\textdollar{}.
+Soal 6.2: \textdollar{}x\textasciicircum{}2\textgreater{}4\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&fourier_elim([x^2>4],[x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                           [2 < x] or [x < - 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}x\textless{}-2\textdollar{} atau \textdollar{}x\textgreater{}2\textdollar{}.
+Soal 6.3: Sistem \textdollar{}2x-1\textgreater{}3\textdollar{} dan \textdollar{}x+4\textless{}10\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&fourier_elim([2*x-1>3,x+4<10],[x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [2 < x, x < 6]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}2\textless{}x\textless{}6\textdollar{}.
+Soal 6.4: \textdollar{}3x+2\textbackslash{}le 11\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&fourier_elim([3*x+2<=11],[x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            [x = 3] or [x < 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}x\textbackslash{}le3\textdollar{}.
+Soal 6.5: \textdollar{}x\textasciicircum{}2-4x+3\textbackslash{}ge0\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&fourier_elim([x^2-4*x+3>=0],[x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                 [x = 1] or [x = 3] or [3 < x] or [x < 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}x\textbackslash{}le1\textdollar{} atau \textdollar{}x\textbackslash{}ge3\textdollar{}.
+
+Grafik: daerah \textdollar{}x\textasciicircum{}2-5x+6\textless{}0\textdollar{}, yaitu bagian kurva di bawah sumbu x.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("x^2-5*x+6",0,5); plot2d("0",0,5,>add):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom3Maria25030630018-005.png}
+\begin{eulercomment}
+Penjelasan: kurva berada di bawah sumbu x untuk \textdollar{}2\textless{}x\textless{}3\textdollar{}.
+
+Grafik daerah dua variabel \textdollar{}x+y\textless{}4\textdollar{} (diarsir).
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("x+y",r=5,level=[-10;4],style="/"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom3Maria25030630018-006.png}
+\eulersubheading{7. MATRIKS DAN VEKTOR }
+\begin{eulercomment}
+Teori: Matriks ditulis [a,b;c,d]. Perkalian matriks memakai titik ".",
+transpos dengan tanda petik ', dan sistem \textdollar{}Ax=b\textdollar{} diselesaikan dengan
+A\textbackslash{}b.
+\end{eulercomment}
+\begin{eulerprompt}
+>A=[1,2;3,4]; B=[0,1;1,0];
+\end{eulerprompt}
+\begin{eulercomment}
+Soal 7.1: Perkalian \textdollar{}AB\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>A.B
+\end{eulerprompt}
+\begin{euleroutput}
+              2             1 
+              4             3 
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: [2 1; 4 3].
+Soal 7.2: Determinan dan invers \textdollar{}A\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>det(A)
+\end{eulerprompt}
+\begin{euleroutput}
+  -2
+\end{euleroutput}
+\begin{eulerprompt}
+>inv(A)
+\end{eulerprompt}
+\begin{euleroutput}
+             -2             1 
+            1.5          -0.5 
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: determinan \textdollar{}-2\textdollar{}; invers [-2 1; 1.5 -0.5].
+Soal 7.3: Transpos \textdollar{}A\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>A'
+\end{eulerprompt}
+\begin{euleroutput}
+              1             3 
+              2             4 
+\end{euleroutput}
+\begin{eulercomment}
+Soal 7.4: Nilai eigen \textdollar{}A\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>eigenvalues(A)
+\end{eulerprompt}
+\begin{euleroutput}
+  [ -0.372281+0i ,  5.37228+0i  ]
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}\textbackslash{}approx -0.372\textdollar{} dan \textdollar{}5.372\textdollar{}.
+Soal 7.5: Sistem \textdollar{}x+2y=5\textdollar{}, \textdollar{}3x+4y=6\textdollar{} dengan A\textbackslash{}b.
+\end{eulercomment}
+\begin{eulerprompt}
+>A\(\backslash\)[5;6]
+\end{eulerprompt}
+\begin{euleroutput}
+             -4 
+            4.5 
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}x=-4\textdollar{}, \textdollar{}y=4.5\textdollar{}.
+Soal 7.6: Operasi vektor \textdollar{}v=(1,2,3)\textdollar{}, \textdollar{}w=(4,5,6)\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>v=[1,2,3]; w=[4,5,6];
+>v.w', norm(v)
+\end{eulerprompt}
+\begin{euleroutput}
+  32
+  3.74165738677
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: hasil kali titik 32, panjang \textdollar{}\textbackslash{}sqrt\{14\}\textbackslash{}approx3.742\textdollar{}.
+Hasil kali silang:
+\end{eulercomment}
+\begin{eulerprompt}
+>[v[2]*w[3]-v[3]*w[2], v[3]*w[1]-v[1]*w[3], v[1]*w[2]-v[2]*w[1]]
+\end{eulerprompt}
+\begin{euleroutput}
+  [-3,  6,  -3]
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}(-3,6,-3)\textdollar{}, tegak lurus terhadap \textdollar{}v\textdollar{} dan \textdollar{}w\textdollar{}.
+Soal 7.7: Sudut antara \textdollar{}v\textdollar{} dan \textdollar{}w\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>acos(v.w'/(norm(v)*norm(w)))*180/pi
+\end{eulerprompt}
+\begin{euleroutput}
+  12.9331544919
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: sekitar 12.93 derajat.
+Matriks simbolik:
+\end{eulercomment}
+\begin{eulerprompt}
+>&invert(matrix([a,b],[c,d]))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                       [      d             b     ]
+                       [  ---------   - --------- ]
+                       [  a d - b c     a d - b c ]
+                       [                          ]
+                       [       c           a      ]
+                       [ - ---------   ---------  ]
+                       [   a d - b c   a d - b c  ]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: \textdollar{}\textbackslash{}frac\{1\}\{ad-bc\}\textbackslash{}begin\{pmatrix\}d\&-b\textbackslash{}\textbackslash{}-c\&a\textbackslash{}end\{pmatrix\}\textdollar{}.\\
+\end{eulercomment}
+\eulersubheading{8. APLIKASI ALJABAR DALAM MASALAH SEHARI-HARI }
+\begin{eulercomment}
+Soal 8.1 (Umur): Umur ayah 3 kali umur anak, dan 12 tahun lagi umur
+ayah 2 kali umur anak. Misal anak \textdollar{}a\textdollar{}, ayah \textdollar{}b\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve([b=3*a,b+12=2*(a+12)],[a,b])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            [[a = 12, b = 36]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: anak 12 tahun, ayah 36 tahun.
+
+Soal 8.2 (Geometri): Keliling persegi panjang 40 cm dan luas 96 cm\textasciicircum{}2.
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve([2*(p+l)=40,p*l=96],[p,l])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                    [[p = 8, l = 12], [p = 12, l = 8]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: ukuran 12 cm dan 8 cm.
+
+Soal 8.3 (Bunga majemuk): Modal Rp1.000.000, bunga 6\% per tahun, 5 tahun.
+\end{eulercomment}
+\begin{eulerprompt}
+>1000000*(1+0.06)^5
+\end{eulerprompt}
+\begin{euleroutput}
+  1338225.5776
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: sekitar Rp1.338.226.
+
+Soal 8.4 (Titik impas): Biaya tetap Rp500.000, biaya per unit Rp2.000,
+harga jual Rp3.000. Cari jumlah unit impas \textdollar{}x\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve(500000+2000*x=3000*x,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = 500]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: 500 unit.
+
+Soal 8.5 (Campuran): Campur larutan 20\% dan 50\% untuk mendapat 30 liter
+larutan 30\%. Misal \textdollar{}x\textdollar{} liter larutan 20\%, \textdollar{}y\textdollar{} liter larutan 50\%.
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve([x+y=30,0.2*x+0.5*y=0.3*30],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            [[x = 20, y = 10]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: 20 liter larutan 20\% dan 10 liter larutan 50\%.
+
+Soal 8.6 (Optimasi): Dengan keliling 40, luas \textdollar{}L(p)=p(20-p)\textdollar{} maksimum.
+\end{eulercomment}
+\begin{eulerprompt}
+>function L(p) := p*(20-p)
+>plot2d("L(x)",0,20):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom3Maria25030630018-007.png}
+\begin{eulerprompt}
+>&solve(diff(p*(20-p),p)=0,p)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [p = 10]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil: maksimum saat \textdollar{}p=10\textdollar{} (persegi), luas 100.
+Penjelasan: parabola terbuka ke bawah, puncaknya di \textdollar{}p=10\textdollar{}.
+
+=====================================================
+# KESIMPULAN
+EMT memungkinkan penyelesaian numerik (tanpa \&) dan simbolik (dengan \&),
+serta visualisasi, untuk seluruh subtopik aljabar di atas.
+=====================================================
+\end{eulercomment}
+\end{eulernotebook}
+\end{document}

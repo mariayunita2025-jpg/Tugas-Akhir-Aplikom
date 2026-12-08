@@ -1,0 +1,1459 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\begin{eulercomment}
+Euler Math Toolbox Notebook
+\end{eulercomment}
+\begin{euleroutput}
+  
+\end{euleroutput}
+\eulerheading{Menggambar Kurva dan Grafik 2D dengan Euler Math Toolbox (EMT)}
+\begin{eulercomment}
+Catatan Belajar Pekan 5-6
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Nama      : Maria Yunita Risanti Lake
+ NIM       : 25030630018
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+Cara memakai notebook ini: tekan ENTER pada setiap baris yang diawali
+tanda "\textgreater{}" untuk menjalankan perintah. Ubah angka atau rumusnya, lalu
+tekan ENTER lagi untuk melihat perubahan hasilnya. Baris tanpa tanda
+"\textgreater{}" adalah catatan.
+
+Perintah dasar yang dipakai pada semua bagian: plot2d(), yaitu
+perintah EMT untuk menggambar kurva dan grafik pada bidang koordinat
+(2 dimensi).
+\end{eulercomment}
+\begin{eulerprompt}
+>reset;
+\end{eulerprompt}
+\eulersubheading{1. Grafik Fungsi Satu Variabel dalam Bentuk Ekspresi Langsung}
+\begin{eulercomment}
+Teori: Fungsi satu variabel y = f(x) adalah aturan yang mengaitkan
+setiap x di domain dengan tepat satu nilai y. Grafiknya adalah
+himpunan titik (x, f(x))pada bidang kartesius. Di EMT, rumus fungsi
+dapat ditulis langsung sebagai string (ekspresi) di dalam plot2d,
+dengan variabel x sebagai peubah.
+
+Bentuk umum: plot2d("rumus", a, b) menggambar grafik pada interval a
+\textless{}= x \textless{}= b. Jika interval tidak ditulis, EMT memakai interval bawaan
+[-2, 2].
+
+*** Contoh 1: grafik y = x\textasciicircum{}2 pada interval bawaan.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("x^2"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-001.png}
+\begin{eulercomment}
+Penjelasan: Hasilnya parabola terbuka ke atas dengan titik puncak
+(0,0). Sumbu y adalah sumbu simetri.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+*** Contoh 2: grafik y = sin(x) pada interval [-2pi, 2pi].
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("sin(x)",-2*pi,2*pi):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-002.png}
+\begin{eulercomment}
+Penjelasan: Kurva sinus berulang dengan periode 2pi, nilai maksimum 1
+dan minimum -1. Ia memotong sumbu x di x = k*pi.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+*** Contoh 3: mengatur jendela gambar dengan plot2d("f(x)",a,b,c,d),
+dengan[a,b] interval x dan [c,d] interval y.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("x^3-3*x",-3,3,-4,4):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-003.png}
+\begin{eulercomment}
+Penjelasan: Fungsi kubik dengan titik balik di x = -1 (maksimum lokal,
+y = 2)dan x = 1 (minimum lokal, y = -2). Mengatur batas y membuat
+bentuk kurva terlihat utuh.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+*** Contoh 4: parameter r untuk jendela simetris, r=3 berarti x dan y
+dari -3 ke 3.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("exp(-x^2)",r=3):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-004.png}
+\begin{eulercomment}
+Penjelasan: Kurva lonceng (Gauss) dengan puncak (0,1), simetri
+terhadap sumbu y, dan mendekati sumbu x ketika \textbar{}x\textbar{} membesar.
+
+\end{eulercomment}
+\eulersubheading{2. Grafik Fungsi Satu Variabel dengan Rumus Disimpan dalam Variabel}
+\begin{eulercomment}
+Ekspresi
+
+Teori: Rumus dapat disimpan sebagai ekspresi di dalam variabel,
+sehingga dapat dipakai ulang tanpa menulis ulang rumusnya. Ada dua
+cara:\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ (a) Ekspresi string biasa:  >g="x^2-4"
+ (b) Ekspresi simbolik dengan operator &=  >g &= x^2-4  (bisa
+\end{eulerttcomment}
+\begin{eulercomment}
+diturunkan, diintegralkan, dll. oleh Maxima).
+
+*** Contoh 1: ekspresi string.
+\end{eulercomment}
+\begin{eulerprompt}
+>g="x^2-4";
+>plot2d(g,-3,3):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-005.png}
+\begin{eulercomment}
+*** Contoh 2: ekspresi simbolik dengan \&=.
+\end{eulercomment}
+\begin{eulerprompt}
+>h &= x^3-6*x^2+9*x
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              3      2
+                             x  - 6 x  + 9 x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d(h,-1,5):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-006.png}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+Penjelasan: Ekspresi h dapat dipakai langsung di plot2d. Karena
+simbolik, kita bisa mencari turunannya lalu menggambar keduanya.
+\end{eulercomment}
+\begin{eulerprompt}
+>hd &= diff(h,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                             3 x  - 12 x + 9
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d([h,hd],-1,5,color=[blue,red]):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-007.png}
+\begin{eulercomment}
+Penjelasan: Kurva biru adalah h(x) dan kurva merah adalah h'(x). Di
+titik tempat kurva merah memotong sumbu x (x = 1 dan x = 3), kurva
+biru memiliki titik ekstrem lokal.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+*** Contoh 3: menyisipkan nilai ekspresi lain dengan tanda \&.
+\end{eulercomment}
+\begin{eulerprompt}
+>k &= sin(x)/x
+>plot2d(k,-20,20):
+\end{eulerprompt}
+\begin{euleroutput}
+  
+  Penjelasan: Fungsi sinc. Di x = 0 nilainya tidak terdefinisi (limit = 1), dan
+  amplitudo mengecil ketika |x| bertambah.
+  
+  # 3. Grafik Fungsi Satu Variabel yang Didefinisikan sebagai Fungsi Numerik
+  
+  Teori: Fungsi numerik didefinisikan dengan kata kunci function dan operator :=
+  Fungsi ini dihitung secara numerik dan dapat memakai pernyataan pemrograman,
+  sehingga fleksibel (bisa memakai if, loop, dst.). Bedakan dengan fungsi
+  simbolik (bagian 4).
+  
+  Bentuk: >function f(x) := rumus
+  
+  Contoh 1: fungsi numerik sederhana.
+  
+\end{euleroutput}
+\begin{eulercomment}
+Penjelasan: Fungsi sinc. Di x = 0 nilainya tidak terdefinisi (limit =
+1), dan amplitudo mengecil ketika \textbar{}x\textbar{} bertambah.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\eulersubheading{3. Grafik Fungsi Satu Variabel yang Didefinisikan sebagai Fungsi}
+\begin{eulercomment}
+Numerik\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+Teori: Fungsi numerik didefinisikan dengan kata kunci function dan
+operator :=\\
+Fungsi ini dihitung secara numerik dan dapat memakai pernyataan
+pemrograman, sehingga fleksibel (bisa memakai if, loop, dst.). Bedakan
+dengan fungsi simbolik (bagian 4).\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+Bentuk: \textgreater{}function f(x) := rumus\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+*** Contoh 1: fungsi numerik sederhana.
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) := x^2*sin(x)
+>plot2d("f",-2*pi,2*pi):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-008.png}
+\begin{eulercomment}
+Catatan: plot2d("f", ...) memakai nama fungsi, atau plot2d("f(x)",
+...).\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulerprompt}
+>plot2d("f(x)",-2*pi,2*pi):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-009.png}
+\begin{eulercomment}
+Penjelasan: Osilasi sinus dengan amplitudo yang membesar mengikuti
+x\textasciicircum{}2.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+*** Contoh 2: fungsi numerik dengan program (fungsi bercabang).\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulerprompt}
+>function p(x) ...
+\end{eulerprompt}
+\begin{eulerudf}
+  
+  endfunction
+\end{eulerudf}
+\begin{eulerttcomment}
+  if x<0 then return -x;
+   else return x^2;
+   endif;
+ endfunction
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+Fungsi p dapat menerima skalar saja, sehingga untuk digambar pakai
+ekspresi yang mendukung vektor. Cara yang mendukung vektor:
+\end{eulercomment}
+\begin{eulerprompt}
+>function q(x) := (x<0)*(-x) + (x>=0)*(x^2)
+>plot2d("q",-3,3):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-010.png}
+\begin{eulercomment}
+Penjelasan: Untuk x \textless{} 0 grafiknya garis y = -x, dan untuk x \textgreater{}= 0
+berupa parabola y = x\textasciicircum{}2. Ungkapan logika (x\textless{}0) bernilai 1 jika benar
+dan 0 jika salah.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+*** Contoh 3: fungsi dengan parameter tambahan.
+\end{eulercomment}
+\begin{eulerprompt}
+>function gelombang(x,a,w) := a*sin(w*x)
+>plot2d("gelombang(x,2,3)",0,2*pi):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-011.png}
+\begin{eulercomment}
+Penjelasan: Amplitudo 2 dan frekuensi sudut 3, sehingga periodenya
+2pi/3.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\eulersubheading{4. Grafik Fungsi Satu Variabel yang Didefinisikan sebagai Fungsi}
+\begin{eulercomment}
+Simbolik\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+Teori: Fungsi simbolik didefinisikan dengan operator \&= . Maxima
+menyimpan rumusnya, sehingga bisa diturunkan, diintegralkan,
+disederhanakan, dsb. dan sekaligus dapat dipakai sebagai fungsi
+numerik.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+Bentuk: \textgreater{}function f(x) \&= rumus\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+*** Contoh 1:
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) &= x^3-3*x+1
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                3
+                               x  - 3 x + 1
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("f(x)",-3,3):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-012.png}
+\begin{eulercomment}
+*** Contoh 2: turunan dan integral simbolik.
+\end{eulercomment}
+\begin{eulerprompt}
+>function df(x) &= diff(f(x),x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    2
+                                 3 x  - 3
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>function F(x) &= integrate(f(x),x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               4      2
+                              x    3 x
+                              -- - ---- + x
+                              4     2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$f(x), $df(x), $F(x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{x^4}{4}-\frac{3\,x^2}{2}+x
+\]
+\end{eulerformula}
+\eulerimg{0}{images/TugasAplikom4Maria25030630018-014-large.png}
+\eulerimg{1}{images/TugasAplikom4Maria25030630018-015-large.png}
+\begin{eulercomment}
+Penjelasan: Ketiga rumus ditampilkan dalam bentuk LaTeX. df adalah
+turunan f, dan F adalah antiturunan f (tanpa konstanta).\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulerprompt}
+>plot2d(["f(x)","df(x)","F(x)"],-3,3,color=[blue,red,green]):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-016.png}
+\begin{eulercomment}
+Penjelasan: Biru adalah f, merah adalah turunannya, hijau adalah
+antiturunannya. Di tempat f naik, df positif, dan di tempat f mencapai
+ekstrem, df = 0.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+*** Contoh 3: fungsi rasional dengan asimtot.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulerprompt}
+>function r(x) &= 1/(x-1)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    1
+                                  -----
+                                  x - 1
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("r(x)",-3,5,-5,5):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-017.png}
+\begin{eulercomment}
+Penjelasan: Terdapat asimtot tegak di x = 1 dan asimtot datar y = 0.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\eulersubheading{5. Menggambar Beberapa Kurva Sekaligus (Beberapa Gambar)}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+Teori: Perintah figure(baris,kolom) membagi jendela gambar menjadi
+sejumlah bagian (subplot). Setelah itu setiap perintah plot2d akan
+mengisi satu bagian secara berurutan. Perintah figure(0) mengembalikan
+ke satu gambar penuh.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+*** Contoh 1: empat grafik dalam susunan 2 x 2.
+\end{eulercomment}
+\begin{eulerprompt}
+>figure(2,2);
+>plot2d("x");
+>plot2d("x^2");
+>plot2d("x^3");
+>plot2d("sqrt(x)",0,4);
+>figure(0);
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan: Keempatnya tampil sekaligus. Terlihat perbedaan bentuk
+garis lurus, parabola, kubik, dan akar kuadrat.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+*** Contoh 2: fungsi trigonometri dalam susunan 1 x 3.
+\end{eulercomment}
+\begin{eulerprompt}
+>figure(1,3);
+>plot2d("sin(x)",0,2*pi);
+>plot2d("cos(x)",0,2*pi);
+>plot2d("tan(x)",-1.4,1.4,-5,5);
+>figure(0);
+\end{eulerprompt}
+\eulersubheading{6. Menggambar Beberapa Kurva dalam Satu Bidang Koordinat}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+Teori: Ada beberapa cara menggambar beberapa kurva dalam satu bidang:\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ (a) Memberi vektor ekspresi: plot2d(["f1","f2"],a,b)
+ (b) Memakai >add untuk menambah kurva ke gambar yang sudah ada
+ (c) Memberi matriks nilai y dengan satu vektor x.
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+Cara (a):
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(["sin(x)","cos(x)"],0,2*pi):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-018.png}
+\begin{eulercomment}
+Cara (b): perintah pertama menggambar, perintah berikutnya memakai
+\textgreater{}add.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("x^2",-2,2,-1,4);
+>plot2d("x^3",>add,color=red);
+>plot2d("abs(x)",>add,color=green):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-019.png}
+\begin{eulercomment}
+Penjelasan: Ketiga kurva berpotongan di titik-titik tertentu. Misalnya
+x\textasciicircum{}2 dan x\textasciicircum{}3 berpotongan di (0,0) dan (1,1).
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Cara (c): vektor x dan matriks y (setiap baris adalah satu kurva).
+\end{eulerttcomment}
+\begin{eulerprompt}
+>x=linspace(0,2*pi,200);
+>plot2d(x,[sin(x);sin(2*x);sin(3*x)]):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-020.png}
+\begin{eulercomment}
+Penjelasan: Tiga gelombang sinus dengan frekuensi 1, 2, 3 digambar
+sekaligus.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\eulersubheading{7. Label Sumbu, Label Kurva, dan Keterangan Kurva (Legend)}
+\begin{eulerttcomment}
+ 
+ Teori: Label membuat grafik komunikatif. Perintah yang sering
+\end{eulerttcomment}
+\begin{eulercomment}
+dipakai:\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ - title("teks")           judul gambar
+ - xlabel("teks")          label sumbu x
+ - ylabel("teks")          label sumbu y
+ - label("teks",x,y)       menulis teks di posisi (x,y) pada gambar
+ - labelbox(teks,gaya,warna)  kotak keterangan (legend)
+ 
+ Contoh 1: judul dan label sumbu.
+\end{eulerttcomment}
+\begin{eulerprompt}
+>plot2d("sin(x)",0,2*pi,title="Grafik Sinus");
+>xlabel("x (radian)");
+>ylabel("y = sin x"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-021.png}
+\begin{eulercomment}
+Contoh 2: label teks pada titik tertentu.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("x^2-4",-3,3);
+>label("puncak",0,-4);
+>label("akar",2,0):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-022.png}
+\begin{eulercomment}
+Penjelasan: Teks "puncak" diletakkan di sekitar titik (0,-4) yaitu
+titik minimum parabola, dan "akar" di titik (2,0).\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+ Contoh 3: legend dengan labelbox.
+\end{eulerttcomment}
+\begin{eulerprompt}
+>plot2d(["sin(x)","cos(x)"],0,2*pi,color=[blue,red],title="sin dan cos");
+>labelbox(["sin x","cos x"],["-","-"],[blue,red]):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-023.png}
+\begin{eulercomment}
+Penjelasan: Kotak keterangan menunjukkan warna biru untuk sin x dan
+merah untuk cos x. Legend juga dapat dibuat dengan parameter legend
+pada plot2d:
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("x^2","x^3",-1,2,legend=["x^2","x^3"]):
+\end{eulerprompt}
+\begin{euleroutput}
+  Argument legend not in parameter list of function plot2d.
+  
+  Parameters:
+  xv, yv, btest, a, b, c, d, xmin, xmax, r, n, logplot, grid,  ..
+  frame, framecolor, square, color, thickness, style, auto,  ..
+  add, user, delta, points, addpoints, pointstyle, bar, histogram,  ..
+  distribution, even, steps, own, adaptive, hue, level, contour,  ..
+  nc, filled, fillcolor, outline, title, xl, yl, maps, contourcolor,  ..
+  contourwidth, ticks, margin, clipping, cx, cy, insimg, spectral,  ..
+  cgrid, vertical, smaller, dl, niveau, levels
+  
+  Error in:
+  plot2d("x^2","x^3",-1,2,legend=["x^2","x^3"]): ...
+                                               ^
+\end{euleroutput}
+\eulersubheading{8. Mengatur Ukuran Gambar, Format (Style), dan Warna Kurva}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerttcomment}
+ Teori: plot2d memiliki parameter pengatur tampilan:
+ - color=warna       warna kurva (black, red, green, blue, gray,
+\end{eulerttcomment}
+\begin{eulercomment}
+lightgray, ...)\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ - style="..."       gaya garis: "-" (utuh), "--" (putus-putus), "."
+\end{eulerttcomment}
+\begin{eulercomment}
+(titik),\\
+\end{eulercomment}
+\begin{eulerttcomment}
+                     "-.", "->" dst.
+ - thickness=n       ketebalan garis
+ - grid=n            bentuk grid (0 = tanpa grid dan tanpa sumbu)
+ - a,b,c,d atau r=   jendela koordinat
+ - aspect(rasio)     perbandingan lebar : tinggi gambar
+\end{eulerttcomment}
+\begin{eulercomment}
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Contoh 1: warna, gaya, dan ketebalan.
+\end{eulerttcomment}
+\begin{eulerprompt}
+>plot2d("x^2",-2,2,color=red,style="--",thickness=3):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-024.png}
+\begin{eulercomment}
+Contoh 2: ukuran/aspek gambar. Lingkaran akan terlihat bulat jika
+aspect = 1.
+\end{eulercomment}
+\begin{eulerprompt}
+>aspect(1);
+>t=linspace(0,2*pi,300);
+>plot2d(cos(t),sin(t),r=1.5):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-025.png}
+\begin{eulerprompt}
+>aspect();
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan: aspect(1) membuat satuan sumbu x dan y sama panjang, dan
+aspect()mengembalikan ke ukuran bawaan.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+ Contoh 3: beberapa gaya sekaligus.
+\end{eulerttcomment}
+\begin{eulerprompt}
+>plot2d(["x","x^2","x^3"],-1.5,1.5,color=[black,red,blue],style=["-","--","."],thickness=2):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-026.png}
+\begin{eulercomment}
+Contoh 4: tanpa grid.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("sin(x)",0,2*pi,grid=0):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-027.png}
+\eulersubheading{9. Menggambar Sekumpulan Kurva dengan Satu Perintah plot2d}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+Teori: Sekumpulan kurva (keluarga kurva), misalnya y = sin(kx) untuk
+beberapa nilai k, dapat digambar sekaligus. Caranya, buat vektor
+parameter lalu gunakan operasi matriks pada argumen.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+ Contoh 1: keluarga y = sin(kx), k = 1,2,3,4.
+\end{eulerttcomment}
+\begin{eulerprompt}
+>x=linspace(0,2*pi,300);
+>k=(1:4)';
+>plot2d(x,sin(k*x)):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-028.png}
+\begin{eulercomment}
+Penjelasan: k berupa vektor kolom sehingga k*x berupa matriks 4 baris.
+Setiap baris menghasilkan satu kurva dan semuanya digambar bersamaan.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+ Contoh 2: keluarga parabola y = x^2 + c.
+ 
+\end{eulerttcomment}
+\begin{eulerprompt}
+>x=linspace(-3,3,200);
+>c=(-2:2)';
+>plot2d(x,x^2+c):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-029.png}
+\begin{eulercomment}
+Penjelasan: Kelima parabola adalah hasil pergeseran vertikal parabola
+y= x\textasciicircum{}2.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+ Contoh 3: keluarga y = a*x.
+ 
+\end{eulerttcomment}
+\begin{eulerprompt}
+>x=linspace(-2,2,100);
+>a=[-2,-1,0,1,2]';
+>plot2d(x,a*x):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-030.png}
+\eulersubheading{10. Gambar Kurva yang Bersifat Interaktif}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+Teori: Dengan parameter \textgreater{}user, gambar dapat diubah secara interaktif
+memakai tombol panah/kursor: geser dan zoom. Pada versi EMT yang
+mendukung, tombol kursor menggeser dan tombol + atau - mengubah skala.
+Tekan spasi atau ENTER untuk keluar.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+ Contoh 1:
+\end{eulerttcomment}
+\begin{eulerprompt}
+>plot2d("sin(x)*x",-10,10,>user,title="Tekan panah/kursor, spasi untuk selesai"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-031.png}
+\begin{eulerttcomment}
+ Contoh 2: Interaksi parameter dengan perulangan sederhana, misalnya
+ mengamati pengaruh parameter a pada y = sin(ax).
+\end{eulerttcomment}
+\begin{eulerprompt}
+>function animasi() ...
+\end{eulerprompt}
+\begin{eulerudf}
+  
+  endfunction
+\end{eulerudf}
+\begin{eulerttcomment}
+  for a=1 to 5;
+     plot2d("sin(a*x)",0,2*pi,title="a = "+a);
+     wait(1);
+   end;
+ endfunction
+\end{eulerttcomment}
+\begin{eulerprompt}
+>animasi()
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan: Setiap detik gambar berganti dan memperlihatkan bahwa
+kenaikan a memadatkan gelombang (periode = 2pi/a).\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+Catatan: EMT juga memiliki fasilitas slider/dialog untuk parameter.
+Untuk latihan, cukup gunakan \textgreater{}user dan fungsi seperti di atas.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\eulersubheading{11. Menggambar Kurva Fungsi Parametrik}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+Teori: Kurva parametrik dinyatakan dengan x = x(t), y = y(t) untuk t
+di interval [a,b]. Di EMT, buat dulu vektor nilai t dengan linspace,
+hitung x dan y, lalu plot2d(x,y). Atau dengan string:
+plot2d("x(t)","y(t)",a,b).\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+ Contoh 1: lingkaran x = cos t, y = sin t.
+\end{eulerttcomment}
+\begin{eulerprompt}
+>t=linspace(0,2*pi,300);
+>aspect(1);
+>plot2d(cos(t),sin(t),r=1.5):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-032.png}
+\begin{eulercomment}
+Contoh 2: elips x = 3 cos t, y = 2 sin t, memakai bentuk string.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("3*cos(t)","2*sin(t)",0,2*pi,r=4):
+\end{eulerprompt}
+\begin{euleroutput}
+  Error : 3*cos(t) does not produce a real or column vector
+  
+  Error generated by error() command
+  
+  adaptiveeval:
+      error(f$|" does not produce a real or column vector"); 
+  Try "trace errors" to inspect local variables after errors.
+  plot2d:
+      dw/n,dw/n^2,dw/n;args());
+\end{euleroutput}
+\begin{eulercomment}
+Penjelasan: Elips berpusat di (0,0), setengah sumbu mendatar 3 dan
+tegak 2.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+ Contoh 3: kardioid x = (1 - cos t) cos t, y = (1 - cos t) sin t.
+\end{eulerttcomment}
+\begin{eulerprompt}
+>t=linspace(0,2*pi,500);
+>r=1-cos(t);
+>plot2d(r*cos(t),r*sin(t),r=2.5):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-033.png}
+\begin{eulercomment}
+Penjelasan: Kurva berbentuk hati dengan satu titik lancip (cusp) di
+titik asal.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+ Contoh 4: kurva Lissajous x = sin(3t), y = sin(2t).
+ 
+\end{eulerttcomment}
+\begin{eulerprompt}
+>t=linspace(0,2*pi,500);
+>plot2d(sin(3*t),sin(2*t),r=1.2):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-034.png}
+\begin{eulercomment}
+Contoh 5: sikloid x = t - sin t, y = 1 - cos t.
+\end{eulercomment}
+\begin{eulerprompt}
+>t=linspace(0,6*pi,500);
+>plot2d(t-sin(t),1-cos(t)):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-035.png}
+\begin{eulercomment}
+Penjelasan: Lintasan sebuah titik pada lingkaran yang menggelinding
+pada garis lurus. Terlihat serangkaian busur dengan titik lancip yang
+menyentuh sumbu x.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+ Contoh 6: kurva polar r = 2 sin(3 theta) (mawar tiga kelopak).
+ 
+\end{eulerttcomment}
+\begin{eulerprompt}
+>t=linspace(0,2*pi,600);
+>r=2*sin(3*t);
+>plot2d(r*cos(t),r*sin(t),r=2.5):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-036.png}
+\eulersubheading{12. Menggambar Kurva Fungsi Implisit}
+\begin{eulercomment}
+Teori: Kurva implisit dinyatakan sebagai F(x,y) = c. Di EMT digunakan
+plot2d("F(x,y)",r=...,level=c), yaitu menggambar kurva kontur(garis
+tinggi)F(x,y) = c. Untuk F(x,y) = 0 gunakan level=0.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Contoh 1: lingkaran x^2 + y^2 = 4.
+\end{eulerttcomment}
+\begin{eulerprompt}
+>aspect(1);
+>plot2d("x^2+y^2-4",r=3,level=0,n=100):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-037.png}
+\begin{eulercomment}
+Contoh 2: hiperbola x\textasciicircum{}2 - y\textasciicircum{}2 = 1.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("x^2-y^2-1",r=4,level=0,n=100):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-038.png}
+\begin{eulercomment}
+Penjelasan: Dua cabang hiperbola terbuka ke kiri dan kanan, dengan
+asimtot y = x dan y = -x.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+ Contoh 3: Folium Descartes x^3 + y^3 = 3xy.
+\end{eulerttcomment}
+\begin{eulerprompt}
+>plot2d("x^3+y^3-3*x*y",r=3,level=0,n=100):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-039.png}
+\begin{eulercomment}
+Contoh 4: lemniskat (x\textasciicircum{}2+y\textasciicircum{}2)\textasciicircum{}2 = 2(x\textasciicircum{}2-y\textasciicircum{}2).
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("(x^2+y^2)^2-2*(x^2-y^2)",r=2,level=0,n=100):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-040.png}
+\begin{eulerttcomment}
+ 
+ Contoh 5: beberapa kurva kontur sekaligus, F(x,y) = x^2 + y^2 untuk
+ nilai 1, 4, 9 (lingkaran konsentris).
+\end{eulerttcomment}
+\begin{eulerprompt}
+>plot2d("x^2+y^2",r=4,level=[1,4,9],n=100):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-041.png}
+\begin{eulercomment}
+Penjelasan: Setiap level menghasilkan satu lingkaran dengan jari-jari
+akar dari nilai level, yaitu 1, 2, 3.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\eulersubheading{13. Menggambar Kurva Fungsi Kompleks}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+Teori: Bilangan kompleks z = x + iy dapat dipandang sebagai titik
+(x,y) pada bidang kompleks. Jika kita memberi plot2d sebuah vektor
+bilangan kompleks, maka EMT menggambar kurva dengan sumbu mendatar =
+bagian real, dan sumbu tegak = bagian imajiner. Satuan imajiner di EMT
+ditulis I.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+ Contoh 1: lingkaran satuan z = e^(it).
+\end{eulerttcomment}
+\begin{eulerprompt}
+>t=linspace(0,2*pi,300);
+>z=exp(I*t);
+>aspect(1);
+>plot2d(z,r=1.5):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-042.png}
+\begin{eulercomment}
+Contoh 2: bayangan lingkaran satuan oleh fungsi w = z\textasciicircum{}2.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(z^2,r=1.5):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-043.png}
+\begin{eulercomment}
+Penjelasan: Lingkaran dipetakan kembali ke lingkaran satuan, tetapi
+dilintasi dua kali.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+ Contoh 3: bayangan oleh w = z + 1/z (peta Joukowski).
+ 
+\end{eulerttcomment}
+\begin{eulerprompt}
+>z=1.2*exp(I*t);
+>plot2d(z+1/z,r=3):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-044.png}
+\begin{eulercomment}
+Penjelasan: Lingkaran berjari-jari 1,2 dipetakan menjadi elips dengan
+setengah sumbu mendatar 1,2 + 1/1,2 dan tegak 1,2 - 1/1,2.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+ Contoh 4: spiral z = t e^(it).
+ 
+\end{eulerttcomment}
+\begin{eulerprompt}
+>t=linspace(0,6*pi,600);
+>z=t*exp(I*t);
+>plot2d(z):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-045.png}
+\begin{eulerttcomment}
+ Contoh 5: akar-akar kompleks dari z^5 = 1 (titik-titik sudut segi
+\end{eulerttcomment}
+\begin{eulercomment}
+lima).\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulerprompt}
+>k=0:4;
+>w=exp(2*I*pi*k/5);
+>plot2d(w,>points,style="o",r=1.5):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-046.png}
+\begin{eulercomment}
+Penjelasan: Kelima akar membagi lingkaran satuan menjadi lima busur
+sama.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\eulersubheading{14. Menggambar Daerah yang Dibatasi oleh Beberapa Kurva}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+Teori: Luas daerah di antara dua kurva y = f(x) dan y = g(x) pada
+[a,b] dengan f(x) \textgreater{}= g(x) adalah integral dari a ke b untuk (f(x) -
+g(x)) dx. Untuk menggambar daerah tersebut, gambar kedua kurva, lalu
+isi poligon yang dibentuk oleh batas atas (maju) dan batas bawah
+(mundur).\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+ Contoh 1: daerah antara y = x dan y = x^2 pada [0,1].
+\end{eulerttcomment}
+\begin{eulerprompt}
+>x=linspace(0,1,200);
+>plot2d(x|reverse(x), x|reverse(x^2), >filled, style="/", fillcolor=gray, r=1.2);
+\end{eulerprompt}
+\begin{euleroutput}
+  Function reverse not found.
+  Try list ... to find functions!
+  Error in:
+  plot2d(x|reverse(x), x|reverse(x^2), >filled, style="/", fillc ...
+                     ^
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("x",>add,color=blue);
+>plot2d("x^2",>add,color=red):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-047.png}
+\begin{eulercomment}
+Penjelasan: Daerah yang diarsir dibatasi garis y = x (atas) dan
+parabola y = x\textasciicircum{}2 (bawah). Luasnya adalah integral dari 0 sampai 1
+untuk (x - x\textasciicircum{}2) dx = 1/6. Periksa dengan:
+\end{eulercomment}
+\begin{eulerprompt}
+>integrate("x-x^2",0,1)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.166666666667
+\end{euleroutput}
+\begin{eulercomment}
+Contoh 2: daerah di bawah kurva y = sin x pada [0,pi].
+\end{eulercomment}
+\begin{eulerprompt}
+>x=linspace(0,pi,200);
+>plot2d(x|pi|0, sin(x)|0|0, >filled, style="/", fillcolor=gray, r=1.5):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-048.png}
+\begin{eulerprompt}
+>plot2d("sin(x)",0,pi,>add,color=red,thickness=2):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-049.png}
+\begin{eulercomment}
+Penjelasan: Daerah di antara kurva dan sumbu x. Luasnya sama dengan 2.
+\end{eulercomment}
+\begin{eulerprompt}
+>integrate("sin(x)",0,pi)
+\end{eulerprompt}
+\begin{euleroutput}
+  2
+\end{euleroutput}
+\begin{eulercomment}
+Contoh 3: daerah antara y = sin x dan y = cos x pada [pi/4, 5pi/4].
+\end{eulercomment}
+\begin{eulerprompt}
+>x=linspace(pi/4,5*pi/4,200);
+>plot2d(x|reverse(x), sin(x)|reverse(cos(x)), >filled, style="/", fillcolor=lightgray);
+\end{eulerprompt}
+\begin{euleroutput}
+  Function reverse not found.
+  Try list ... to find functions!
+  Error in:
+  plot2d(x|reverse(x), sin(x)|reverse(cos(x)), >filled, style="/ ...
+                     ^
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("sin(x)",pi/4,5*pi/4,>add,color=blue);
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan: Kedua kurva berpotongan di x = pi/4 dan x = 5pi/4. Luas
+daerah:\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulerprompt}
+>plot2d("cos(x)",pi/4,5*pi/4,>add,color=red):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-050.png}
+\begin{eulercomment}
+Penjelasan: Kedua kurva berpotongan di x = pi/4 dan x = 5pi/4. Luas
+daerah:
+\end{eulercomment}
+\begin{eulerprompt}
+>integrate("sin(x)-cos(x)",pi/4,5*pi/4)
+\end{eulerprompt}
+\begin{euleroutput}
+  2.82842712475
+\end{euleroutput}
+\begin{eulercomment}
+Hasilnya 2*sqrt(2), yaitu sekitar 2,828.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\eulersubheading{15. Menggambar Segi Banyak (Poligon)}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+Teori: Poligon digambar dengan mengurutkan titik-titik sudutnya
+(x1,y1), (x2,y2), ..., lalu mengulang titik pertama di akhir agar
+kurva menutup. Poligon beraturan dengan n sisi memiliki titik sudut
+pada lingkaran: x = cos(2*pi*k/n), y = sin(2*pi*k/n), k = 0,...,n.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+ Contoh 1: segitiga dengan titik (0,0), (4,0), (2,3).
+ 
+\end{eulerttcomment}
+\begin{eulerprompt}
+>aspect(1);
+>plot2d([0,4,2,0],[0,0,3,0],r=5,color=blue,thickness=2):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-051.png}
+\begin{eulercomment}
+Contoh 2: persegi panjang diwarnai.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d([0,4,4,0,0],[0,0,2,2,0],>filled,fillcolor=lightgray,r=5):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-052.png}
+\begin{eulerttcomment}
+ Contoh 3: segi lima beraturan.
+ 
+\end{eulerttcomment}
+\begin{eulerprompt}
+>t=linspace(0,2*pi,6);
+>plot2d(cos(t),sin(t),r=1.3,thickness=2):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-053.png}
+\begin{eulercomment}
+Contoh 4: segi enam beraturan, diisi warna.
+\end{eulercomment}
+\begin{eulerprompt}
+>t=linspace(0,2*pi,7);
+>plot2d(cos(t),sin(t),>filled,fillcolor=lightgray,r=1.3):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-054.png}
+\begin{eulercomment}
+Contoh 5: membandingkan segi-n beraturan dengan n = 3,4,5,6,8 dalam
+satu gambar.
+\end{eulercomment}
+\begin{eulerprompt}
+>function segi(n) ...
+\end{eulerprompt}
+\begin{eulerudf}
+  
+  endfunction
+\end{eulerudf}
+\begin{eulerttcomment}
+   t=linspace(0,2*pi,n+1);
+   return cos(t)|sin(t);
+ endfunction
+\end{eulerttcomment}
+\begin{eulerprompt}
+>plot2d(cos(linspace(0,2*pi,4)),sin(linspace(0,2*pi,4)),r=1.3);
+>plot2d(cos(linspace(0,2*pi,5)),sin(linspace(0,2*pi,5)),>add,color=red);
+>plot2d(cos(linspace(0,2*pi,7)),sin(linspace(0,2*pi,7)),>add,color=blue);
+>plot2d(cos(linspace(0,2*pi,9)),sin(linspace(0,2*pi,9)),>add,color=green):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-055.png}
+\begin{eulerudf}
+  $f(x) = x^2 - 4x + 3$$
+\end{eulerudf}
+\begin{eulercomment}
+Penjelasan: Semakin banyak sisi, poligon semakin mendekati lingkaran.
+
+\end{eulercomment}
+\eulersubheading{16. Soal-Soal Latihan dan Penyelesaiannya (dari Buku Kalkulus,}
+\begin{eulercomment}
+Aljabar, Trigonometri)
+
+*** Soal 1 (Aljabar): Gambarlah grafik fungsi kuadrat\\
+\textdollar{}\textdollar{}f(x) = x\textasciicircum{}2 - 4x + 3\textdollar{}\textdollar{} dan tentukan titik potong dengan sumbu x dan
+titik puncaknya.
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) &= x^2-4*x+3
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                               x  - 4 x + 3
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("f(x)",-1,5,-2,4);
+>label("puncak (2,-1)",2,-1);
+>plot2d([1,3],[0,0],>points,style="o",>add):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-056.png}
+\begin{eulercomment}
+Penjelasan: Akar diperoleh dari faktor (x - 1)(x - 3) = 0, yaitu x = 1
+dan x = 3. Titik puncak berada di x = -b/(2a) = 2 dengan f(2) = -1.
+Parabola terbuka ke atas karena a \textgreater{} 0.
+\end{eulercomment}
+\begin{eulerprompt}
+>solve("f(x)",0.5)
+\end{eulerprompt}
+\begin{euleroutput}
+  1
+\end{euleroutput}
+\begin{eulerprompt}
+>solve("f(x)",4)
+\end{eulerprompt}
+\begin{euleroutput}
+  3
+\end{euleroutput}
+\begin{eulerudf}
+  $y = 2\(\backslash\)sin\(\backslash\)left(x - \(\backslash\)frac\{\(\backslash\)pi\}\{3\}\(\backslash\)right) + 1,\(\backslash\)quad 0 \(\backslash\)le x \(\backslash\)le 2\(\backslash\)pi$$
+\end{eulerudf}
+\begin{eulercomment}
+*** Soal 2 (Trigonometri): Gambarlah grafik\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y = 2\sin\left(x - \frac{\pi}{3}\right) + 1,\quad 0 \le x \le 2\pi
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan tentukan amplitudo, periode, serta pergeserannya.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("2*sin(x-pi/3)+1",0,2*pi,title="y = 2 sin(x - pi/3) + 1");
+>plot2d("sin(x)",>add,color=red,style="--"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-057.png}
+\begin{eulerudf}
+  $f(x) = \(\backslash\)frac\{x^2 - 1\}\{x - 1\}$$
+\end{eulerudf}
+\begin{eulercomment}
+Penjelasan: Amplitudo = 2, periode = 2pi, kurva bergeser ke kanan
+sejauh pi/3 dan ke atas sejauh 1. Garis putus-putus merah adalah y =
+sin x sebagai pembanding.
+
+*** Soal 3 (Kalkulus): Gambarlah fungsi\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f(x) = \frac{x^2 - 1}{x - 1}
+\]
+\end{eulerformula}
+\begin{eulerttcomment}
+ dan jelaskan perilaku di x = 1.
+\end{eulerttcomment}
+\begin{eulerprompt}
+>plot2d("(x^2-1)/(x-1)",-3,3,-2,5):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-058.png}
+\begin{eulerudf}
+  $f(x) = x^3 - 3x + 2$$
+\end{eulerudf}
+\begin{eulerttcomment}
+ Penjelasan: Karena (x^2 - 1)/(x - 1) = x + 1 untuk x tidak sama
+\end{eulerttcomment}
+\begin{eulercomment}
+dengan 1,\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ grafiknya berupa garis y = x + 1 dengan lubang di titik (1,2). Limit
+\end{eulerttcomment}
+\begin{eulercomment}
+di\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ x = 1 sama dengan 2, tetapi f(1) tidak terdefinisi.
+\end{eulerttcomment}
+\begin{eulercomment}
+
+*** Soal 4 (Kalkulus): Gambarlah fungsi dan garis singgungnya di x =
+1:
+
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) &= x^3-3*x+2
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                3
+                               x  - 3 x + 2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>function df(x) &= diff(f(x),x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    2
+                                 3 x  - 3
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$df(x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+3\,x^2-3
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("f(x)",-3,3,-2,6);
+>plot2d("f(1)+df(1)*(x-1)",>add,color=red):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-060.png}
+\begin{eulerudf}
+  $y = 4 - x^2 \(\backslash\)quad\(\backslash\)text\{dan\}\(\backslash\)quad y = x + 2$$
+\end{eulerudf}
+\begin{eulercomment}
+Penjelasan: Karena f'(1) = 0, garis singgung di x = 1 mendatar yaitu y
+= 0.\\
+Titik (1,0) adalah minimum lokal.
+
+*** Soal 5 (Kalkulus): Gambarlah daerah yang dibatasi\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y = 4 - x^2 \quad\text{dan}\quad y = x + 2
+\]
+\end{eulerformula}
+\begin{eulerttcomment}
+ lalu hitung luasnya.
+\end{eulerttcomment}
+\begin{eulercomment}
+Titik potong: 4 - x\textasciicircum{}2 = x + 2 menghasilkan x = -2 dan x = 1.
+\end{eulercomment}
+\begin{eulerprompt}
+>x=linspace(-2,1,200);
+>plot2d(x|reverse(x),(4-x^2)|reverse(x+2),>filled,style="/",fillcolor=gray,r=[-3,3,-1,5]);
+\end{eulerprompt}
+\begin{euleroutput}
+  Function reverse not found.
+  Try list ... to find functions!
+  Error in:
+  plot2d(x|reverse(x),(4-x^2)|reverse(x+2),>filled,style="/",fil ...
+                     ^
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("4-x^2",>add,color=blue);
+>plot2d("x+2",>add,color=red):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-061.png}
+\begin{eulerprompt}
+>integrate("(4-x^2)-(x+2)",-2,1)
+\end{eulerprompt}
+\begin{euleroutput}
+  4.5
+\end{euleroutput}
+\begin{eulerudf}
+  $(x-2)^2 + (y+1)^2 = 9$$
+\end{eulerudf}
+\begin{eulercomment}
+Penjelasan: Luas daerah sama dengan 9/2 = 4,5 satuan luas.
+
+*** Soal 6 (Aljabar): Gambarlah lingkaran\\
+\textdollar{}\textdollar{}(x-2)\textasciicircum{}2 + (y+1)\textasciicircum{}2 = 9\textdollar{}\textdollar{}
+\end{eulercomment}
+\begin{eulerprompt}
+>aspect(1);
+>plot2d("(x-2)^2+(y+1)^2-9",r=[-2,6,-5,3],level=0,n=100):
+\end{eulerprompt}
+\begin{euleroutput}
+  Setplot needs a 1x4 vector!
+  setplot:
+      return _setplot([arg1,arg2,arg3,arg4]);
+  Try "trace errors" to inspect local variables after errors.
+  plot2d:
+      setplot(a,b,c,d);
+\end{euleroutput}
+\begin{eulerudf}
+  $x = \(\backslash\)cos^3 t,\(\backslash\)quad y = \(\backslash\)sin^3 t,\(\backslash\)quad 0 \(\backslash\)le t \(\backslash\)le 2\(\backslash\)pi$$
+\end{eulerudf}
+\begin{eulercomment}
+Penjelasan: Lingkaran berpusat di (2,-1) dengan jari-jari 3.
+
+*** Soal 7 (Kurva Parametrik): Gambarlah astroid\\
+\textdollar{}\textdollar{}x = \textbackslash{}cos\textasciicircum{}3 t,\textbackslash{}quad y = \textbackslash{}sin\textasciicircum{}3 t,\textbackslash{}quad 0 \textbackslash{}le t \textbackslash{}le 2\textbackslash{}pi\textdollar{}\textdollar{}
+\end{eulercomment}
+\begin{eulerprompt}
+>t=linspace(0,2*pi,500);
+>aspect(1);
+>plot2d(cos(t)^3,sin(t)^3,r=1.3):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-062.png}
+\begin{eulercomment}
+Penjelasan: Kurva berbentuk bintang dengan empat titik lancip di
+(Â±1,0) dan(0,Â±1).
+
+*** Soal 8 (Trigonometri): Gambarlah y = sin x, y = cos x, dan y = tan
+x\\
+dalam satu bidang koordinat, lalu tentukan titik potong sin dan cos
+pada\\
+[0, 2pi].
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(["sin(x)","cos(x)","tan(x)"],0,2*pi,-3,3,color=[blue,red,green]);
+>labelbox(["sin","cos","tan"],["-","-","-"],[blue,red,green]):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-063.png}
+\begin{eulerprompt}
+>solve("sin(x)-cos(x)",0.8)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.785398163397
+\end{euleroutput}
+\begin{eulerprompt}
+>solve("sin(x)-cos(x)",4)
+\end{eulerprompt}
+\begin{euleroutput}
+  3.92699081699
+\end{euleroutput}
+\begin{eulercomment}
+Penjelasan: Titik potong sin dan cos terjadi di x = pi/4 (sekitar
+0,7854) dan x = 5pi/4 (sekitar 3,927).
+
+*** Soal 9 (Fungsi Eksponen dan Logaritma): Gambarlah y = e\textasciicircum{}x, y = ln
+x, dan y = x dalam satu bidang. Tunjukkan bahwa e\textasciicircum{}x dan ln x simetris
+terhadap garis y = x.
+\end{eulercomment}
+\begin{eulerprompt}
+>aspect(1);
+>plot2d(["exp(x)","log(x)","x"],-2,4,-2,4,color=[blue,red,black],style=["-","-","--"]):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-064.png}
+\begin{eulercomment}
+Penjelasan: Fungsi eksponen dan logaritma adalah invers satu sama
+lain, sehingga grafiknya merupakan pencerminan terhadap garis y = x.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+*** Soal 10 (Nilai Mutlak): Gambarlah y = \textbar{}x - 2\textbar{} + \textbar{}x + 1\textbar{}.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulerprompt}
+>plot2d("abs(x-2)+abs(x+1)",-4,5):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom4Maria25030630018-065.png}
+\begin{eulercomment}
+Penjelasan: Grafik berupa lembah dengan dasar mendatar y = 3 pada -1
+\textless{}= x \textless{}= 2, karena jarak ke dua titik tetap bernilai 3 di antara titik
+itu.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\eulersubheading{Penutup}
+\begin{eulerttcomment}
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+Ringkasan perintah:\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ - plot2d("f(x)",a,b)          grafik fungsi ekspresi
+ - plot2d([..],a,b)            beberapa kurva sekaligus
+ - >add                        menambah kurva ke gambar yang ada
+ - figure(m,n)                 subplot
+ - title, xlabel, ylabel, label, labelbox     teks dan legend
+ - color, style, thickness, r, a-b-c-d       tampilan
+ - plot2d(x,y)                 kurva parametrik dan kumpulan kurva
+ - level=0                     kurva implisit
+ - plot2d(z)                   kurva kompleks
+ - >filled                     daerah terarsir/poligon
+ - aspect(1)                   skala sumbu sama
+ 
+\end{eulerttcomment}
+\begin{eulercomment}
+Catatan penting: Jika sebuah perintah menampilkan galat pada versi EMT
+Anda (misalnya terkait parameter \textgreater{}filled atau \textgreater{}user), periksa bantuan
+dengan menekan F1 atau ketik help plot2d, lalu sesuaikan nama
+parameter-nya.
+\end{eulercomment}
+\end{eulernotebook}
+\end{document}
